@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🐔 Chicken Defense — Protect the Tree!</title>
+    <meta name="description"
+        content="A retro arcade game where you play as a monkey defending trees from flying chickens. Features combo system, power-ups, and wave progression.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-wrapper">
+        <!-- Scanline overlay -->
+        <div id="scanlines"></div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="480" height="640"></canvas>
+
+        <!-- HUD -->
+        <div id="hud">
+            <div id="hud-left">
+                <div id="hud-score">SCORE <span id="score-value">0</span></div>
+                <div id="hud-highscore">HI <span id="highscore-value">0</span></div>
+            </div>
+            <div id="hud-center">
+                <div id="combo-value"></div>
+            </div>
+            <div id="hud-right">
+                <div id="hud-wave">WAVE <span id="wave-value">1</span></div>
+                <div id="hud-lives">LIVES <span id="lives-value">❤❤❤</span></div>
+            </div>
+        </div>
+
+        <!-- Power-Up Timer Bar -->
+        <div id="powerup-bar" style="display:none;">
+            <div id="powerup-fill"></div>
+            <span id="powerup-label"></span>
+        </div>
+
+        <!-- Wave Banner -->
+        <div id="wave-banner">
+            <span id="wave-banner-text">WAVE 1</span>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay">
+            <h1 id="game-title">🐔 CHICKEN<br>DEFENSE 🐵</h1>
+            <p id="game-subtitle">Protect the trees from the chickens!</p>
+            <div id="controls-info">
+                <p>⬅ ➡ &nbsp; MOVE</p>
+                <p>SPACE &nbsp; SHOOT</p>
+            </div>
+            <div id="features-info">
+                <p>⚡ POWER-UPS &nbsp; 🎯 COMBOS</p>
+            </div>
+            <p id="start-prompt" class="blink">PRESS SPACE OR TAP TO START</p>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="overlay" style="display:none;">
+            <h1 id="gameover-title">GAME OVER</h1>
+            <img id="gameover-chicken" src="chickencover_.jpg" alt="Chicken wins!">
+            <p id="new-highscore" style="display:none;">🏆 NEW HIGH SCORE! 🏆</p>
+            <p id="final-score">SCORE: 0</p>
+            <p id="final-wave">WAVE: 1</p>
+            <p id="final-combo"></p>
+            <p id="restart-prompt" class="blink">PRESS SPACE OR TAP TO RESTART</p>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="chicken-on-tree-sound" src="chicken-on-tree-screaming.mp3" preload="auto"></audio>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
