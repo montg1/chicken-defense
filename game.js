@@ -162,28 +162,42 @@ class InputManager {
 
     _setupTouch() {
         const c = this._canvas;
-        const handle = (touches) => {
-            this.touchLeft = false;
-            this.touchRight = false;
-            this.touchShoot = false;
-            const rect = c.getBoundingClientRect();
-            for (const t of touches) {
-                const rx = (t.clientX - rect.left) / rect.width;
-                const ry = (t.clientY - rect.top) / rect.height;
-                if (ry > 0.65) {
-                    if (rx < 0.4) this.touchLeft = true;
-                    else if (rx > 0.6) this.touchRight = true;
-                }
-                if (ry < 0.65) this.touchShoot = true;
-            }
-        };
-        c.addEventListener('touchstart', e => { e.preventDefault(); handle(e.touches); }, { passive: false });
-        c.addEventListener('touchmove', e => { e.preventDefault(); handle(e.touches); }, { passive: false });
-        c.addEventListener('touchend', e => {
+        // Canvas touch (fallback for areas without buttons)
+        c.addEventListener('touchstart', e => { e.preventDefault(); }, { passive: false });
+        c.addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
+        c.addEventListener('touchend', e => { e.preventDefault(); }, { passive: false });
+
+        // On-screen buttons
+        this._setupButton('btn-left', () => this.touchLeft = true, () => this.touchLeft = false);
+        this._setupButton('btn-right', () => this.touchRight = true, () => this.touchRight = false);
+        this._setupButton('btn-fire', () => this.touchShoot = true, () => this.touchShoot = false);
+    }
+
+    _setupButton(id, onPress, onRelease) {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+
+        const press = (e) => {
             e.preventDefault();
-            this.touchLeft = this.touchRight = this.touchShoot = false;
-            if (e.touches.length > 0) handle(e.touches);
-        }, { passive: false });
+            e.stopPropagation();
+            btn.classList.add('active');
+            onPress();
+        };
+        const release = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            btn.classList.remove('active');
+            onRelease();
+        };
+
+        btn.addEventListener('touchstart', press, { passive: false });
+        btn.addEventListener('touchend', release, { passive: false });
+        btn.addEventListener('touchcancel', release, { passive: false });
+
+        // Mouse support for testing on desktop
+        btn.addEventListener('mousedown', press);
+        btn.addEventListener('mouseup', release);
+        btn.addEventListener('mouseleave', release);
     }
 }
 
